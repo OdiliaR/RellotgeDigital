@@ -4,6 +4,8 @@
 
 package rademakers.rellotgedigital;
 
+import javax.swing.JFrame;
+
 /**
  *
  * @author Usuario
@@ -11,6 +13,9 @@ package rademakers.rellotgedigital;
 public class RellotgeDigital {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        JFrame mainFrame= new JFrame();
+        mainFrame.add(new JLabelRellotge());
+        mainFrame.pack(); //Adapta el tamany de la finestra al contingut
+        mainFrame.setVisible(true);
     }
 }
