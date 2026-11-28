@@ -5,6 +5,7 @@
 package rademakers.rellotgedigital;
 
 import java.io.Serializable;
+import java.time.LocalTime;
 import javax.swing.JLabel;
 
 /**
@@ -14,7 +15,9 @@ import javax.swing.JLabel;
 public class JLabelRellotge extends JLabel implements Serializable {
 
     public JLabelRellotge() {
-        
+        this.setText("00:00:00");
+        LocalTime reloj = LocalTime.now();
+        this.setText(reloj.toString());
     }
     
     
