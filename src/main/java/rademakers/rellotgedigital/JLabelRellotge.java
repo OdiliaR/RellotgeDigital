@@ -15,11 +15,62 @@ import javax.swing.JLabel;
  */
 public class JLabelRellotge extends JLabel implements Serializable {
 
+    private boolean format24h = true;
+    private boolean alarmaActivada = false;
+    private int horaAlarma;
+    private int minutAlarma;
+    private String missatgeAlarma="És l'hora de l'alarma!";        
+    
     public JLabelRellotge() {
         LocalTime reloj = LocalTime.now();
         DateTimeFormatter formatHora= DateTimeFormatter.ofPattern("HH:mm:ss"); //www.w3schools.com/java/java_date
         this.setText(reloj.format(formatHora));
-        
+    }
+
+    public boolean isFormat24h() {
+        return format24h;
+    }
+
+    public void setFormat24h(boolean format24h) {
+        this.format24h = format24h;
+    }
+
+    public boolean isAlarmaActivada() {
+        return alarmaActivada;
+    }
+
+    public void setAlarmaActivada(boolean alarmaActivada) {
+        this.alarmaActivada = alarmaActivada;
+    }
+
+    public int getHoraAlarma() {
+        return horaAlarma;
+    }
+
+    public void setHoraAlarma(int horaAlarma) {
+        if (horaAlarma>23 || horaAlarma<0) {
+            throw new IllegalArgumentException("Hora entre 0 i 23");
+        }
+        this.horaAlarma = horaAlarma;
+    }
+
+    public int getMinutAlarma() {
+        return minutAlarma;
+    }
+
+    public void setMinutAlarma(int minutAlarma) {
+        if (minutAlarma > 59 || minutAlarma < 0) {
+            throw new IllegalArgumentException("Minuts entre 0 i 59");
+        }
+        this.minutAlarma = minutAlarma;
+    }
+
+    public String getMissatgeAlarma() {
+        return missatgeAlarma;
+    }
+
+    public void setMissatgeAlarma(String missatgeAlarma) {
+        this.missatgeAlarma = missatgeAlarma;
     }
     
     
