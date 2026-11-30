@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JLabel;
+import javax.swing.Timer;
 
 /**
  *
@@ -19,12 +20,31 @@ public class JLabelRellotge extends JLabel implements Serializable {
     private boolean alarmaActivada = false;
     private int horaAlarma;
     private int minutAlarma;
-    private String missatgeAlarma="És l'hora de l'alarma!";        
+    private String missatgeAlarma="És l'hora de l'alarma!";
     
     public JLabelRellotge() {
+        Timer t = new Timer(segundos, listener);
+        actualitzarHora();
+        t.start();
+    }
+    
+    private void actualitzarHora() {
         LocalTime reloj = LocalTime.now();
-        DateTimeFormatter formatHora= DateTimeFormatter.ofPattern("HH:mm:ss"); //www.w3schools.com/java/java_date
-        this.setText(reloj.format(formatHora));
+        String formatHora = format24h?  "HH:mm:ss":"hh:mm:ss";
+        DateTimeFormatter temps =  DateTimeFormatter.ofPattern(formatHora); //www.w3schools.com/java/java_date
+        String texte = "";
+        
+        if (format24h) {
+            texte = reloj.format(temps);
+        }else{
+            boolean esMati=true;
+            if (reloj.getHour() >= 12) {
+                esMati=false;
+            }
+            String matiVespre = esMati? "AM":"PM"; 
+            texte = reloj.format(temps)+ " " + matiVespre;
+        }
+        this.setText(texte);
     }
 
     public boolean isFormat24h() {
@@ -71,8 +91,5 @@ public class JLabelRellotge extends JLabel implements Serializable {
 
     public void setMissatgeAlarma(String missatgeAlarma) {
         this.missatgeAlarma = missatgeAlarma;
-    }
-    
-    
-    
+    }  
 }
