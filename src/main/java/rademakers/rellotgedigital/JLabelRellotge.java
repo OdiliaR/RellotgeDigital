@@ -7,6 +7,8 @@ package rademakers.rellotgedigital;
 import java.io.Serializable;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -21,6 +23,7 @@ public class JLabelRellotge extends JLabel implements Serializable {
     private int horaAlarma;
     private int minutAlarma;
     private String missatgeAlarma="És l'hora de l'alarma!";
+    private List<AlarmaListener> listeners = new ArrayList<AlarmaListener>();
     
     public JLabelRellotge() {
         actualitzarHora();
@@ -53,6 +56,7 @@ public class JLabelRellotge extends JLabel implements Serializable {
 
     public void setFormat24h(boolean format24h) {
         this.format24h = format24h;
+        actualitzarHora();
     }
 
     public boolean isAlarmaActivada() {
@@ -91,5 +95,13 @@ public class JLabelRellotge extends JLabel implements Serializable {
 
     public void setMissatgeAlarma(String missatgeAlarma) {
         this.missatgeAlarma = missatgeAlarma;
-    }  
+    }
+    
+    public void addAlarmaListener (AlarmaListener listener){
+        listeners.add(listener);
+    }
+    
+    public void removeAlarmaListener (AlarmaListener listener) {
+        listeners.remove(listener);
+    }
 }
