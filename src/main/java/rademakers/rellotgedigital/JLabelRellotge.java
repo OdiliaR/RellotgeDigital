@@ -23,16 +23,16 @@ public class JLabelRellotge extends JLabel implements Serializable {
     private String missatgeAlarma="És l'hora de l'alarma!";
     
     public JLabelRellotge() {
-        Timer t = new Timer(segundos, listener);
         actualitzarHora();
+        Timer t = new Timer(1000, e -> actualitzarHora());
         t.start();
     }
-    
+
     private void actualitzarHora() {
         LocalTime reloj = LocalTime.now();
         String formatHora = format24h?  "HH:mm:ss":"hh:mm:ss";
         DateTimeFormatter temps =  DateTimeFormatter.ofPattern(formatHora); //www.w3schools.com/java/java_date
-        String texte = "";
+        String texte;
         
         if (format24h) {
             texte = reloj.format(temps);
