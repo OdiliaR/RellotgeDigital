@@ -4,6 +4,8 @@
  */
 package rademakers.rellotgedigital;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Usuario
@@ -30,12 +32,20 @@ public class FormulariProves extends javax.swing.JFrame {
 
         JLblRellotgeBean = new rademakers.rellotgedigital.JLabelRellotge();
         jChkbxFormat24h = new javax.swing.JCheckBox();
+        jChkbxAlarmaActivada = new javax.swing.JCheckBox();
+        jBtnPosarAlarma = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jChkbxFormat24h.setSelected(true);
         jChkbxFormat24h.setText("Format 24h");
         jChkbxFormat24h.addActionListener(this::jChkbxFormat24hActionPerformed);
+
+        jChkbxAlarmaActivada.setText("Alarma");
+        jChkbxAlarmaActivada.addActionListener(this::jChkbxAlarmaActivadaActionPerformed);
+
+        jBtnPosarAlarma.setText("Posar Alarma");
+        jBtnPosarAlarma.addActionListener(this::jBtnPosarAlarmaActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -45,8 +55,13 @@ public class FormulariProves extends javax.swing.JFrame {
                 .addGap(132, 132, 132)
                 .addComponent(JLblRellotgeBean, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jChkbxFormat24h)
-                .addContainerGap(80, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jChkbxAlarmaActivada)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jBtnPosarAlarma))
+                    .addComponent(jChkbxFormat24h))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -55,7 +70,11 @@ public class FormulariProves extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(JLblRellotgeBean, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jChkbxFormat24h))
-                .addContainerGap(168, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jChkbxAlarmaActivada)
+                    .addComponent(jBtnPosarAlarma))
+                .addContainerGap(136, Short.MAX_VALUE))
         );
 
         pack();
@@ -68,6 +87,21 @@ public class FormulariProves extends javax.swing.JFrame {
             JLblRellotgeBean.setFormat24h(false); 
         }
     }//GEN-LAST:event_jChkbxFormat24hActionPerformed
+
+    private void jChkbxAlarmaActivadaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jChkbxAlarmaActivadaActionPerformed
+        if (jChkbxAlarmaActivada.isSelected()) {
+            JLblRellotgeBean.setAlarmaActivada(true);
+        }else{
+            JLblRellotgeBean.setAlarmaActivada(false); 
+        }
+    }//GEN-LAST:event_jChkbxAlarmaActivadaActionPerformed
+
+    private void jBtnPosarAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnPosarAlarmaActionPerformed
+        JPanelAlarma panelAlarma = new JPanelAlarma();
+        JOptionPane.showMessageDialog(this, panelAlarma, "Alarma", JOptionPane.PLAIN_MESSAGE);
+        JLblRellotgeBean.setHoraAlarma(panelAlarma.getHoraAlarma());
+        JLblRellotgeBean.setMinutAlarma(panelAlarma.getMinutAlarma());
+    }//GEN-LAST:event_jBtnPosarAlarmaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -96,6 +130,8 @@ public class FormulariProves extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private rademakers.rellotgedigital.JLabelRellotge JLblRellotgeBean;
+    private javax.swing.JButton jBtnPosarAlarma;
+    private javax.swing.JCheckBox jChkbxAlarmaActivada;
     private javax.swing.JCheckBox jChkbxFormat24h;
     // End of variables declaration//GEN-END:variables
 }
