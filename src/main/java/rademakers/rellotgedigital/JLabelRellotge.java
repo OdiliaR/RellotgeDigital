@@ -22,8 +22,9 @@ public class JLabelRellotge extends JLabel implements Serializable {
     private boolean alarmaActivada = false;
     private int horaAlarma;
     private int minutAlarma;
-    private String missatgeAlarma="És l'hora de l'alarma!";
+    private String missatgeAlarma="Alarma!";
     private List<AlarmaListener> listeners = new ArrayList<AlarmaListener>();
+    private boolean alarmaJaHaSonat = false;
     
     public JLabelRellotge() {
         actualitzarHora();
@@ -32,22 +33,31 @@ public class JLabelRellotge extends JLabel implements Serializable {
     }
 
     private void actualitzarHora() {
-        LocalTime reloj = LocalTime.now();
+        LocalTime rellotge = LocalTime.now();
         String formatHora = format24h?  "HH:mm:ss":"hh:mm:ss";
         DateTimeFormatter temps =  DateTimeFormatter.ofPattern(formatHora); //www.w3schools.com/java/java_date
         String texte;
         
         if (format24h) {
-            texte = reloj.format(temps);
+            texte = rellotge.format(temps);
         }else{
             boolean esMati=true;
-            if (reloj.getHour() >= 12) {
+            if (rellotge.getHour() >= 12) {
                 esMati=false;
             }
             String matiVespre = esMati? "AM":"PM"; 
-            texte = reloj.format(temps)+ " " + matiVespre;
+            texte = rellotge.format(temps)+ " " + matiVespre;
         }
         this.setText(texte);
+        
+        if (alarmaActivada && rellotge.getHour()==horaAlarma && rellotge.getMinute()==minutAlarma) {
+            if (!alarmaJaHaSonat) {
+                avisarListeners();
+                alarmaJaHaSonat = true;
+            }    
+        }else {
+            alarmaJaHaSonat = false;
+        }
     }
 
     public boolean isFormat24h() {
@@ -103,5 +113,12 @@ public class JLabelRellotge extends JLabel implements Serializable {
     
     public void removeAlarmaListener (AlarmaListener listener) {
         listeners.remove(listener);
+    }
+    
+    private void avisarListeners(){
+        AlarmaEvent alarma = new AlarmaEvent(this, this.missatgeAlarma);
+        for (AlarmaListener listener:listeners) {
+            listener.alarmaSonat(alarma);
+        }
     }
 }
