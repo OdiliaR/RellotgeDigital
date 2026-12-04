@@ -19,6 +19,7 @@ public class FormulariProves extends javax.swing.JFrame {
      */
     public FormulariProves() {
         initComponents();
+        JLblRellotgeBean.addAlarmaListener(e -> JOptionPane.showMessageDialog(this, e.getMissatgeAlarma()));
     }
 
     /**
